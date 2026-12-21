@@ -4,13 +4,25 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
+ALLOWED_FUNCTIONS = {
+    "toGole",
+    "golePairs",
+    "goleCount",
+    "fromGole"
+}
+
 
 def _run_gole_function(function_name, value):
+
+    if function_name not in ALLOWED_FUNCTIONS:
+        raise ValueError("Unsupported Gole function")
+
     script = f"""
     import {{
         toGole,
         golePairs,
-        goleCount
+        goleCount,
+        fromGole
     }} from "@gole-number-system/gole-core";
 
     const value = {json.dumps(str(value))};
@@ -18,7 +30,8 @@ def _run_gole_function(function_name, value):
     const functions = {{
         toGole,
         golePairs,
-        goleCount
+        goleCount,
+        fromGole
     }};
 
     console.log(JSON.stringify(functions["{function_name}"](value)));
@@ -48,7 +61,12 @@ def goleCount(value):
 
 
 def fromGole(value):
-    raise NotImplementedError(
-        "Use the official fromGole() API with the Gole representation. "
-        "Do not convert long tracking IDs through JavaScript Number."
-    )
+
+    # JavaScript Number cannot safely represent all long tracking IDs.
+    if len(str(value).replace(" ", "")) > 15:
+        raise ValueError(
+            "Long tracking IDs should not be converted through "
+            "JavaScript Number. Use golePairs() to preserve exact digits."
+        )
+
+    return _run_gole_function("fromGole", value)

@@ -1,32 +1,64 @@
+import fs from "fs";
+
 import {
     toGole,
     golePairs,
-    goleCount
+    goleCount,
+    fromGole
 } from "@gole-number-system/gole-core";
 
-const testIDs = [
-    "1234567890",
-    "12345",
-    "000108698922",
-    "068802241878109269",
-    "123456789012345678901"
-];
-
-const results = testIDs.map(id => ({
-    tracking_id: id,
-    padded_digits: toGole(id),
-    gole_pairs: golePairs(id),
-    gole_symbol_count: goleCount(id)
-}));
-
-console.table(results);
-
-// Save results as JSON
-import fs from "node:fs";
-
-fs.writeFileSync(
-    new URL("./test_vectors.json", import.meta.url),
-    JSON.stringify(results, null, 4)
+const testVectors = JSON.parse(
+    fs.readFileSync(
+        new URL("./test_vectors.json", import.meta.url),
+        "utf8"
+    )
 );
 
-console.log("Validation test vectors generated!");
+let passed = 0;
+
+for (const test of testVectors) {
+
+    const actualGole = toGole(test.tracking_id);
+    const actualPairs = golePairs(test.tracking_id);
+    const actualCount = goleCount(test.tracking_id);
+
+    if (actualGole !== test.padded_digits) {
+        throw new Error(
+            `toGole failed for ${test.tracking_id}`
+        );
+    }
+
+    if (
+        JSON.stringify(actualPairs) !==
+        JSON.stringify(test.gole_pairs)
+    ) {
+        throw new Error(
+            `golePairs failed for ${test.tracking_id}`
+        );
+    }
+
+    if (actualCount !== test.gole_symbol_count) {
+        throw new Error(
+            `goleCount failed for ${test.tracking_id}`
+        );
+    }
+
+    passed++;
+
+    console.log(`PASS: ${test.tracking_id}`);
+}
+
+// Test reverse conversion using a safe-length example.
+const original = "1234567890";
+const converted = toGole(original);
+const reversed = fromGole(converted);
+
+if (String(reversed) !== original) {
+    throw new Error("fromGole validation failed");
+}
+
+console.log("\nfromGole validation: PASS");
+
+console.log(
+    `\nAll ${passed} test vectors passed successfully!`
+);
