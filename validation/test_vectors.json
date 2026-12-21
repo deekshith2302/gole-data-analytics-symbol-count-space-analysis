@@ -1,0 +1,71 @@
+[
+    {
+        "tracking_id": "1234567890",
+        "padded_digits": "1234567890",
+        "gole_pairs": [
+            "12",
+            "34",
+            "56",
+            "78",
+            "90"
+        ],
+        "gole_symbol_count": 5
+    },
+    {
+        "tracking_id": "12345",
+        "padded_digits": "012345",
+        "gole_pairs": [
+            "01",
+            "23",
+            "45"
+        ],
+        "gole_symbol_count": 3
+    },
+    {
+        "tracking_id": "000108698922",
+        "padded_digits": "000108698922",
+        "gole_pairs": [
+            "00",
+            "01",
+            "08",
+            "69",
+            "89",
+            "22"
+        ],
+        "gole_symbol_count": 6
+    },
+    {
+        "tracking_id": "068802241878109269",
+        "padded_digits": "068802241878109269",
+        "gole_pairs": [
+            "06",
+            "88",
+            "02",
+            "24",
+            "18",
+            "78",
+            "10",
+            "92",
+            "69"
+        ],
+        "gole_symbol_count": 9
+    },
+    {
+        "tracking_id": "123456789012345678901",
+        "padded_digits": "0123456789012345678901",
+        "gole_pairs": [
+            "01",
+            "23",
+            "45",
+            "67",
+            "89",
+            "01",
+            "23",
+            "45",
+            "67",
+            "89",
+            "01"
+        ],
+        "gole_symbol_count": 11
+    }
+]
